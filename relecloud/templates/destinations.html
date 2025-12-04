@@ -11,8 +11,15 @@ If you can imagine it, we travel to it! Below is our list of confirmed destinati
 </p>
 <ul class="list-group">
     {% for destination in destinations %}
-    <a class="list-group-item list-group-item-action" href="{% url 'destination_detail' destination.id %}">
-        {{ destination }}
+    <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'destination_detail' destination.id %}">
+        <span>{{ destination }}</span>
+        <span class="badge bg-primary rounded-pill">
+            {% if destination.avg_rating %}
+                {{ destination.avg_rating|floatformat:1 }}
+            {% else %}
+                Sin reseñas
+            {% endif %}
+        </span>
     </a>
     {% endfor %}
 </ul>
