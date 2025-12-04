@@ -2,7 +2,8 @@ from django.shortcuts import render
 from django.urls import reverse_lazy
 from . import models
 from django.views import generic
-from django.contrib.messages.views import SuccessMessageMixin   
+from django.contrib.messages.views import SuccessMessageMixin
+from django.db.models import Avg
 
 # Create your views here.
 def index(request):
@@ -10,7 +11,10 @@ def index(request):
 def about(request):
     return render(request, 'about.html')
 def destinations(request):
-    all_destinations = models.Destination.objects.all()
+    # Ordenamos los destinos por su puntuacion media
+    all_destinations = models.Destination.objects.annotate(
+        avg_rating=Avg('reviews__rating')
+    ).order_by('-avg_rating')
     return render(request, 'destinations.html', {'destinations': all_destinations})
 # def destinations(request):
 #     all_destinations = models.Destination.objects.all()
