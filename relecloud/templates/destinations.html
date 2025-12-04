@@ -15,7 +15,7 @@ If you can imagine it, we travel to it! Below is our list of confirmed destinati
         <span>{{ destination }}</span>
         <span class="badge bg-primary rounded-pill">
             {% if destination.avg_rating %}
-                {{ destination.avg_rating|floatformat:1 }}
+                {{ destination.avg_rating|floatformat:1 }} ({{ destination.num_reviews }} {% if destination.num_reviews == 1 %}review{% else %}reviews{% endif %})
             {% else %}
                 Sin reseñas
             {% endif %}
